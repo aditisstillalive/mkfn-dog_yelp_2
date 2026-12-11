@@ -31,20 +31,25 @@ keeps coming back for"; "reviewer habits"): pass 1 had a rating but no Yelp
 habit, and "the bin" was any bin. Now the kitchen bin, and a Yelp "Update:"
 tag that is a second laugh (the dog has learned nothing) instead of filler.
 The trailing newline is dropped so the gate's character count stays exact.
+
+Pass 3, after review: "Update: still a bad dog." echoed the punchline, so
+the deadpan "I'm a bad dog." now lands it, and "Would sniff again." closes as
+the Yelp verdict (the thing it keeps coming back for). "For five minutes"
+went too: shorter setup, earlier laugh.
 """
 import os
 
 LINE = (
-    "★★☆☆☆ Every night she opens the cold box, sniffs everything for five "
-    "minutes, takes nothing, closes it. I do the exact same to the kitchen "
-    "bin and I'm a bad dog. Update: still a bad dog."
+    "★★☆☆☆ Every night she opens the cold box, sniffs everything, takes "
+    "nothing, shuts it. I do the exact same to the kitchen bin and I'm a bad "
+    "dog. Would sniff again."
 )
 
 
 def main() -> None:
     line = " ".join(LINE.split())
     assert 0 < len(line) <= 199, len(line)
-    out = os.environ.get("OUTPUT_DIR", "/output")
+    out = os.environ.get("OUTPUT_DIR") or "/output"
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(line)
