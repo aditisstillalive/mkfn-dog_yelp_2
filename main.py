@@ -25,13 +25,19 @@ Pass 1 candidates, one angle each:
  8. "Off the sofa" rule applies to exactly one resident.
 Pick: 1. One reading, a habit every owner has, and the dog's comparison is
 animal logic rather than a human wink.
+
+Pass 2, after re-reading the brief ("the rating, the complaint, the thing it
+keeps coming back for"; "reviewer habits"): pass 1 had a rating but no Yelp
+habit, and "the bin" was any bin. Now the kitchen bin, and a Yelp "Update:"
+tag that is a second laugh (the dog has learned nothing) instead of filler.
+The trailing newline is dropped so the gate's character count stays exact.
 """
 import os
 
 LINE = (
-    "★★☆☆☆ Every night she opens the big cold box, sniffs everything for "
-    "five minutes, takes nothing, and closes it. I do the exact same at the "
-    "bin and I'm the bad dog."
+    "★★☆☆☆ Every night she opens the cold box, sniffs everything for five "
+    "minutes, takes nothing, closes it. I do the exact same to the kitchen "
+    "bin and I'm a bad dog. Update: still a bad dog."
 )
 
 
@@ -41,7 +47,7 @@ def main() -> None:
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(line + "\n")
+        f.write(line)
     print(line)
 
 
